@@ -1,6 +1,6 @@
 [package]
 name = "laravel-query-cache"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.99"
 license = "MIT"
@@ -28,7 +28,7 @@ postgres = ["laravel", "laravel-rust/database-postgres"]
 mysql = ["laravel", "laravel-rust/database-mysql"]
 
 [dependencies]
-laravel-rust = { version = "0.1", default-features = false, optional = true }
+laravel-rust = { version = ">=0.1, <0.3", default-features = false, optional = true }
 serde = "1"
 serde_json = "1"
 sha2 = "0.11"
@@ -36,7 +36,7 @@ thiserror = "2"
 
 [dev-dependencies]
 # The tests run against the framework's in-memory SQLite whichever backend the crate is built for.
-laravel-rust = { version = "0.1", default-features = false, features = ["database-sqlite"] }
+laravel-rust = { version = ">=0.1, <0.3", default-features = false, features = ["database-sqlite"] }
 serde = { version = "1", features = ["derive"] }
 tokio = { version = "1", features = ["macros", "rt", "time"] }
 
